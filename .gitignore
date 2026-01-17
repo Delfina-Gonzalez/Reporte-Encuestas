@@ -17,3 +17,4 @@ Thumbs.db
 
 # --- Procesados (Opcional) ---
 data_processed/*.csv
+data_processed/*.xlsx
