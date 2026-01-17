@@ -1,0 +1,27 @@
+# Procesamiento de Encuestas de Clima 
+
+Este proyecto automatiza el cálculo del **% de Favorabilidad** (Top-2 Box) para encuestas organizacionales, permitiendo segmentar los resultados por equipo, género, edad u otras variables demográficas.
+
+## 🚀 Funcionalidad
+El script realiza las siguientes tareas:
+1. **Limpieza:** Filtra las columnas relevantes de la encuesta cruda.
+2. **Transformación:** Mapea escalas a un modelo binario (1 para Favorables, 0 para No Favorables).
+3. **Cálculo:** Obtiene el promedio porcentual por segmento.
+4. **Exportación:** Genera archivos Excel automáticos organizados por empresa, fecha y hora en la carpeta `data_processed/`.
+
+## 🛠️ Configuración (EDITAR en el script)
+Para adaptar el análisis a una nueva encuesta, modifica las siguientes variables en el bloque principal:
+* `preguntas_objetivo`: Lista con el texto exacto de las preguntas de la encuesta.
+* `empresa`: Nombre de la organización.
+* `segmentos`: Lista de columnas por las cuales se quiere cruzar la información (ej. "Género").
+* `equipo_col`: Nombre de la columna que identifica las áreas o equipos.
+
+## 📋 Requisitos
+Es necesario tener instalado Python 3.8+ y las dependencias listadas en `requirements.txt`.
+
+```bash
+pip install -r requirements.txt
+git clone https://github.com/Delfina-Gonzalez/Reporte-Encuestas 
+
+📂 Estructura de Salida
+Los reportes se guardan siguiendo esta jerarquía: data_processed / {Empresa}_{Equipo}_{Fecha} / favorabilidad_{Segmento}.xlsx
